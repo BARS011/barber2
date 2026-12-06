@@ -1,0 +1,320 @@
+/* ============================================================================
+   QAYCHI & USTARA — BARBER CLUB | LUXURY DESIGN SYSTEM
+   ============================================================================ */
+
+:root {
+  --bg-leather: #0B0908;
+  --bg-mahogany: #16110F;
+  --bg-mahogany-light: #221A16;
+  --accent: #D4A359;
+  --accent-light: #F0CA86;
+  --accent-dark: #9B7030;
+  --accent-glow: rgba(212, 163, 89, 0.35);
+  --accent-soft: rgba(212, 163, 89, 0.14);
+  --crimson: #B83227;
+  --parchment: #F5EFE6;
+}
+
+/* Theme Variations Switchable in Profile -> Sozlamalar */
+body[data-theme="crimson"] {
+  --accent: #D9534F;
+  --accent-light: #F28B82;
+  --accent-dark: #9E241B;
+  --accent-glow: rgba(217, 83, 79, 0.35);
+  --accent-soft: rgba(217, 83, 79, 0.14);
+}
+
+body[data-theme="emerald"] {
+  --accent: #38B27A;
+  --accent-light: #6CE0A9;
+  --accent-dark: #1E754D;
+  --accent-glow: rgba(56, 178, 122, 0.32);
+  --accent-soft: rgba(56, 178, 122, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-leather);
+  color: var(--parchment);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, var(--accent-soft), transparent 70%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 44px
+    );
+}
+
+/* Subtle luxury noise texture overlay */
+.club-grain::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.025;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Theme utility bridges for dynamic CSS-variable styling */
+.text-accent { color: var(--accent) !important; }
+.text-accent-light { color: var(--accent-light) !important; }
+.bg-accent { background-color: var(--accent) !important; }
+.bg-accent-soft { background-color: var(--accent-soft) !important; }
+.border-accent { border-color: var(--accent) !important; }
+.border-accent-dim { border-color: color-mix(in srgb, var(--accent) 28%, transparent) !important; }
+
+/* Custom Scrollbar */
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: var(--bg-leather); }
+::-webkit-scrollbar-thumb { background: #362B23; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Classic Rotating Barber Pole */
+.barber-pole {
+  width: 14px;
+  height: 44px;
+  border-radius: 9999px;
+  border: 2px solid var(--accent);
+  background: repeating-linear-gradient(
+    -45deg,
+    #B83227 0px,
+    #B83227 7px,
+    #F5EFE6 7px,
+    #F5EFE6 14px,
+    #1D4E89 14px,
+    #1D4E89 21px,
+    #F5EFE6 21px,
+    #F5EFE6 28px
+  );
+  background-size: 40px 40px;
+  animation: spinPole 1.8s linear infinite;
+  box-shadow: 0 0 16px rgba(184, 50, 39, 0.45), inset 0 0 6px rgba(0, 0, 0, 0.65);
+  position: relative;
+}
+.barber-pole::before,
+.barber-pole::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  height: 5px;
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent-light), var(--accent-dark));
+  border-radius: 4px;
+}
+.barber-pole::before { top: -5px; }
+.barber-pole::after { bottom: -5px; }
+
+@keyframes spinPole {
+  0% { background-position: 0 0; }
+  100% { background-position: 0 40px; }
+}
+
+/* Luxury Metallic Scissor Button */
+.scissor-btn {
+  background: linear-gradient(135deg, var(--accent-light) 0%, var(--accent) 52%, var(--accent-dark) 100%);
+  color: #0B0908;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 10px 24px -6px var(--accent-glow), inset 0 1px 0 rgba(255, 255, 255, 0.38);
+}
+.scissor-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+.scissor-btn:hover::after {
+  transform: translateX(100%);
+}
+.scissor-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 32px -6px var(--accent-glow);
+  filter: brightness(1.06);
+}
+.scissor-btn:active {
+  transform: scale(0.97);
+}
+.scissor-btn .blade-top,
+.scissor-btn .blade-bottom {
+  transform-origin: 12px 12px;
+  transition: transform 0.25s ease;
+}
+.scissor-btn:hover .blade-top { transform: rotate(-16deg); }
+.scissor-btn:hover .blade-bottom { transform: rotate(16deg); }
+.scissor-btn:active .blade-top,
+.scissor-btn:active .blade-bottom { transform: rotate(0deg); }
+
+/* Straight Razor Button */
+.razor-btn {
+  background: var(--bg-mahogany);
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, transparent);
+  color: var(--parchment);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 0 100%, 8px 50%);
+  transition: all 0.25s ease;
+}
+.razor-btn:hover,
+.razor-btn.active {
+  background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+  color: #0B0908;
+  font-weight: 700;
+}
+
+/* Comb Notch Filter Tabs */
+.comb-tab {
+  position: relative;
+  background: var(--bg-mahogany);
+  border: 1px solid #302620;
+  transition: all 0.25s ease;
+}
+.comb-tab:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, transparent);
+}
+.comb-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 12%;
+  right: 12%;
+  height: 5px;
+  background-image: repeating-linear-gradient(90deg, var(--accent) 0px, var(--accent) 3px, transparent 3px, transparent 7px);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+.comb-tab.active {
+  background: linear-gradient(180deg, #2A211B 0%, #16110F 100%);
+  border-color: var(--accent);
+  color: var(--accent-light);
+}
+.comb-tab.active::after { opacity: 1; }
+
+/* Luxury Glass Card */
+.club-card {
+  background: linear-gradient(160deg, rgba(28, 22, 19, 0.96) 0%, rgba(18, 14, 12, 0.98) 100%);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 0.28s ease, transform 0.28s ease, box-shadow 0.28s ease;
+}
+.club-card:hover {
+  border-color: color-mix(in srgb, var(--accent) 60%, transparent);
+}
+
+/* VIP Member Pass Card */
+.vip-member-pass {
+  background: radial-gradient(circle at 85% 15%, var(--accent-soft), transparent 48%),
+              linear-gradient(135deg, #241C17 0%, #110D0B 55%, #2D2115 100%);
+  border: 1px solid color-mix(in srgb, var(--accent) 52%, transparent);
+  box-shadow: 0 24px 50px -15px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+/* Multi-Page View Transitions */
+.page-view {
+  display: none;
+  animation: pageSlideIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+.page-view.active-page {
+  display: block;
+}
+@keyframes pageSlideIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Virtual 3D Bank Card */
+.bank-card {
+  background: linear-gradient(135deg, #241D18 0%, #120E0C 55%, #3B2B17 100%);
+  border: 1px solid rgba(212, 163, 89, 0.45);
+  box-shadow: 0 22px 45px -15px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  transition: all 0.4s ease;
+}
+.bank-card.uzcard-theme {
+  background: linear-gradient(135deg, #0D2D47 0%, #133E63 50%, #091E30 100%);
+  border-color: rgba(56, 189, 248, 0.5);
+}
+.bank-card.humo-theme {
+  background: linear-gradient(135deg, #381D2A 0%, #211119 50%, #4A2914 100%);
+  border-color: rgba(245, 158, 11, 0.55);
+}
+.bank-card.visa-theme {
+  background: linear-gradient(135deg, #1B2138 0%, #0F1322 60%, #332613 100%);
+  border-color: rgba(212, 163, 89, 0.65);
+}
+
+/* Brass Wax Seal Badge */
+.wax-seal {
+  background: radial-gradient(circle at 30% 30%, #D9453A, #9E241B 70%, #6E150F 100%);
+  box-shadow: 0 6px 18px rgba(184, 50, 39, 0.5), inset 0 0 0 3px rgba(243, 236, 225, 0.25);
+}
+
+/* Auth Gate Entrance Animation */
+@keyframes gateReveal {
+  from { opacity: 0; transform: scale(0.97) translateY(10px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.gate-card-reveal {
+  animation: gateReveal 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Toggle Switch in Profile Settings */
+.luxury-switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 26px;
+}
+.luxury-switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.luxury-slider {
+  position: absolute;
+  cursor: pointer;
+  inset: 0;
+  background-color: #2A221E;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: 0.3s;
+  border-radius: 9999px;
+}
+.luxury-slider::before {
+  position: absolute;
+  content: '';
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: #A8A29E;
+  transition: 0.3s;
+  border-radius: 9999px;
+}
+.luxury-switch input:checked + .luxury-slider {
+  background-color: var(--accent-soft);
+  border-color: var(--accent);
+}
+.luxury-switch input:checked + .luxury-slider::before {
+  transform: translateX(20px);
+  background-color: var(--accent);
+}
+
+/* Print Styles for Booking Receipt */
+@media print {
+  body { background: #fff !important; color: #000 !important; }
+  header, footer, main, #toastContainer, #authGateOverlay { display: none !important; }
+  #receiptModal { position: static !important; background: transparent !important; display: block !important; }
+}

@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="QAYCHI & USTARA — Toshkentdagi premium erkaklar barbershopi va SPA klubi. 56 xil soch turmagi 3 rakursda, bosh massaji, yuz tozalash va onlayn bron." />
+  <title>QAYCHI &amp; USTARA — Premium Barber &amp; SPA Club</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel, Playfair Display, Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            leather: '#0B0908',
+            mahogany: '#16110F',
+            mahoganyLight: '#221A16',
+            brass: {
+              DEFAULT: '#D4A359',
+              light: '#F0CA86',
+              dark: '#9B7030',
+            },
+            crimson: '#B83227',
+            parchment: '#F5EFE6',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+            display: ['Cinzel', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body class="club-grain min-h-screen flex flex-col selection:bg-brass selection:text-leather" data-theme="brass">
+
+  <!-- ==================== FIRST-ENTRY AUTH & ACCOUNT GATEWAY ==================== -->
+  <div id="authGateOverlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-xl overflow-y-auto">
+    <div class="gate-card-reveal bg-mahogany border border-accent-dim rounded-[2rem] max-w-4xl w-full overflow-hidden shadow-2xl grid lg:grid-cols-12 my-auto">
+      <!-- Left Showcase Panel -->
+      <div class="hidden lg:flex lg:col-span-5 relative flex-col justify-between p-7 bg-leather overflow-hidden">
+        <img src="./assets/images/club/hero.jpg" alt="Qaychi va Ustara Barber Club" class="absolute inset-0 w-full h-full object-cover opacity-45" />
+        <div class="absolute inset-0 bg-gradient-to-t from-leather via-leather/75 to-leather/40"></div>
+
+        <div class="relative z-10 flex items-center gap-3">
+          <div class="barber-pole scale-90"></div>
+          <div>
+            <span class="font-display text-lg font-extrabold tracking-wider text-parchment block">
+              QAYCHI <span class="text-crimson">&amp;</span> USTARA
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.26em] text-accent font-semibold">VIP Gentlemen Club</span>
+          </div>
+        </div>
+
+        <div class="relative z-10 space-y-4">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-soft border border-accent-dim text-[11px] font-bold text-accent-light">
+            <i class="fa-solid fa-crown"></i> Shaxsiy Klub Kabineti
+          </span>
+          <h2 class="font-display text-2xl font-extrabold text-parchment leading-snug">
+            Telefon raqamingiz bilan shaxsiy akaunt oching.
+          </h2>
+          <ul class="space-y-2.5 text-xs text-stone-300">
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-check text-accent"></i>
+              <span>56 ta haqiqiy soch turmagidan sevimlilar ro‘yxati</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-check text-accent"></i>
+              <span>Har bir bron uchun 5% VIP Bonus keshbek</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i class="fa-solid fa-check text-accent"></i>
+              <span>1 klikda bron qilish va saqlangan karta tizimi</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right Auth Form Panel -->
+      <div class="lg:col-span-7 p-6 sm:p-9 flex flex-col justify-between space-y-6">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 lg:hidden">
+            <div class="barber-pole scale-75"></div>
+            <span class="font-display text-base font-extrabold text-parchment">QAYCHI <span class="text-crimson">&amp;</span> USTARA</span>
+          </div>
+          <span class="text-[11px] uppercase tracking-widest text-accent font-bold ml-auto">Klubga kirish</span>
+        </div>
+
+        <!-- Mode Switcher (Register / Login) -->
+        <div class="grid grid-cols-2 gap-2 p-1.5 rounded-2xl bg-leather border border-accent-dim">
+          <button type="button" id="authTabRegister" onclick="switchAuthTab('register')" class="py-2.5 px-3 rounded-xl text-xs font-bold transition bg-accent text-leather">
+            Akaunt ochish
+          </button>
+          <button type="button" id="authTabLogin" onclick="switchAuthTab('login')" class="py-2.5 px-3 rounded-xl text-xs font-bold transition text-stone-400 hover:text-parchment">
+            Kirish (Raqam bilan)
+          </button>
+        </div>
+
+        <!-- Step 1: Phone & Name Form -->
+        <div id="authStepForm" class="space-y-4">
+          <div>
+            <h3 id="authFormTitle" class="font-serif text-2xl font-bold text-parchment">Yangi Klub Akaunti Ochish</h3>
+            <p id="authFormSubtitle" class="text-xs text-stone-400 mt-1">Telefon raqamingizni kiriting — SMS-kod orqali darhol tasdiqlanadi.</p>
+          </div>
+
+          <div id="authNameWrapper">
+            <label class="block text-xs font-medium text-stone-400 mb-1.5">Ism va familiyangiz *</label>
+            <div class="relative">
+              <i class="fa-solid fa-user absolute left-4 top-1/2 -translate-y-1/2 text-accent text-xs"></i>
+              <input type="text" id="authNameInput" placeholder="Masalan: Azizbek Rahmonov" class="w-full pl-10 pr-4 py-3.5 rounded-xl bg-leather border border-accent-dim focus:border-accent text-parchment text-sm outline-none" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-stone-400 mb-1.5">Telefon raqamingiz *</label>
+            <div class="relative">
+              <i class="fa-solid fa-phone absolute left-4 top-1/2 -translate-y-1/2 text-accent text-xs"></i>
+              <input type="tel" id="authPhoneInput" placeholder="+998 90 123 45 67" maxlength="17" oninput="formatUzbekPhone(this)" class="w-full pl-10 pr-4 py-3.5 rounded-xl bg-leather border border-accent-dim focus:border-accent text-parchment font-mono text-sm outline-none" />
+            </div>
+          </div>
+
+          <div id="authFaceWrapper" class="grid sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-medium text-stone-400 mb-1.5">Yuz shaklingiz (ixtiyoriy)</label>
+              <select id="authFaceInput" class="w-full px-3.5 py-3 rounded-xl bg-leather border border-accent-dim focus:border-accent text-parchment text-xs outline-none">
+                <option value="Oval">Oval (Universal)</option>
+                <option value="Kvadrat">Kvadrat</option>
+                <option value="Dumaloq">Dumaloq</option>
+                <option value="Cho‘zinchoq">Cho‘zinchoq</option>
+                <option value="Yuraksimon">Yuraksimon</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-stone-400 mb-1.5">Soch turi (ixtiyoriy)</label>
+              <select id="authHairTypeInput" class="w-full px-3.5 py-3 rounded-xl bg-leather border border-accent-dim focus:border-accent text-parchment text-xs outline-none">
+                <option value="Tekis va qalin">Tekis va qalin</option>
+                <option value="To‘lqinli">To‘lqinli</option>
+                <option value="Jingalak">Jingalak</option>
+                <option value="Mayin va siyrak">Mayin va siyrak</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="button" onclick="sendAuthOtp()" class="w-full scissor-btn py-4 px-5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2.5">
+            <i class="fa-solid fa-paper-plane"></i>
+            <span>SMS-Kod Olish va Davom Etish</span>
+          </button>
+        </div>
+
+        <!-- Step 2: OTP Verification -->
+        <div id="authStepOtp" class="hidden space-y-5">
+          <div>
+            <button type="button" onclick="backToAuthPhone()" class="text-xs text-accent hover:underline flex items-center gap-1.5 mb-3">
+              <i class="fa-solid fa-arrow-left"></i> Raqamni o‘zgartirish
+            </button>
+            <h3 class="font-serif text-2xl font-bold text-parchment">SMS-Kodni Kiriting</h3>
+            <p class="text-xs text-stone-400 mt-1">
+              <strong id="authOtpPhoneLabel" class="text-parchment font-mono">+998 90 ...</strong> raqamiga 4 xonali tasdiqlash kodi yuborildi.
+              <span class="text-accent font-semibold block mt-1">(Demo SMS kod: 7777)</span>
+            </p>
+          </div>
+
+          <input type="text" id="authOtpInput" maxlength="4" placeholder="7777" class="w-full py-4 px-4 rounded-2xl bg-leather border border-accent text-center font-mono text-3xl tracking-[0.55em] text-parchment outline-none" />
+
+          <div class="flex items-center justify-between text-xs text-stone-400">
+            <span id="authOtpTimerText">Qayta yuborish: 45s</span>
+            <button type="button" onclick="resendAuthOtp()" id="authResendBtn" class="text-accent font-semibold hover:underline">Kodni qayta yuborish</button>
+          </div>
+
+          <button type="button" onclick="verifyAuthOtp()" class="w-full scissor-btn py-4 px-5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-shield-check"></i>
+            <span>Tasdiqlash va Klubga Kirish</span>
+          </button>
+        </div>
+
+        <!-- Bottom Guest Option -->
+        <div class="pt-4 border-t border-accent-dim flex flex-wrap items-center justify-between gap-3 text-xs">
+          <span class="text-stone-500"><i class="fa-solid fa-lock text-accent mr-1"></i> Ma’lumotlaringiz xavfsiz saqlanadi</span>
+          <button type="button" onclick="continueAsGuest()" class="text-stone-300 hover:text-accent underline font-medium">
+            Hozircha mehmon sifatida ko‘rish
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOP BARBER CLUB NAVIGATION ==================== -->
+  <header class="sticky top-0 z-40 bg-leather/90 backdrop-blur-xl border-b border-accent-dim">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+        <!-- Brand Logo + Rotating Barber Pole -->
+        <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left group shrink-0">
+          <div class="barber-pole shrink-0"></div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display text-base sm:text-xl font-extrabold tracking-wider text-parchment group-hover:text-accent-light transition">
+                QAYCHI <span class="text-crimson">&amp;</span> USTARA
+              </span>
+            </div>
+            <span class="text-[10px] uppercase tracking-[0.26em] text-accent block font-semibold opacity-90">
+              Toshkent • Barber Club
+            </span>
+          </div>
+        </button>
+
+        <!-- Desktop Multi-Page Navigation Tabs -->
+        <nav class="hidden xl:flex items-center gap-1 bg-mahogany/95 p-1.5 rounded-2xl border border-accent-dim">
+          <button type="button" onclick="navigateTo('home')" data-nav="home" class="nav-link px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-house-chimney text-[11px]"></i>
+            <span>Bosh sahifa</span>
+          </button>
+          <button type="button" onclick="navigateTo('hairstyles')" data-nav="hairstyles" class="nav-link px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-scissors text-[11px]"></i>
+            <span>Turmaklar (56)</span>
+          </button>
+          <button type="button" onclick="navigateTo('services')" data-nav="services" class="nav-link px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-spa text-[11px]"></i>
+            <span>Xizmatlar &amp; SPA</span>
+          </button>
+          <button type="button" onclick="navigateTo('barbers')" data-nav="barbers" class="nav-link px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-user-tie text-[11px]"></i>
+            <span>Ustalar</span>
+          </button>
+          <button type="button" onclick="navigateTo('my-bookings')" data-nav="my-bookings" class="nav-link px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-ticket text-[11px]"></i>
+            <span>Bronlarim</span>
+            <span id="navBookingCount" class="px-1.5 py-0.2 rounded-full bg-crimson text-parchment text-[10px] font-bold">0</span>
+          </button>
+          <button type="button" onclick="navigateTo('profile')" data-nav="profile" class="nav-link px-3 py-2 rounded-xl text-xs font-semibold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-id-card text-[11px]"></i>
+            <span>Profil</span>
+          </button>
+        </nav>
+
+        <!-- Right Controls: Profile User Pill + Primary Scissor Booking CTA -->
+        <div class="flex items-center gap-2 sm:gap-2.5">
+          <button type="button" id="headerUserBtn" onclick="handleHeaderProfileClick()" class="flex items-center gap-2 px-2.5 sm:px-3 py-2 rounded-xl bg-mahogany border border-accent-dim hover:border-accent transition text-xs">
+            <span id="headerAvatarBadge" class="w-7 h-7 rounded-lg bg-accent text-leather font-display font-extrabold text-xs flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-user"></i>
+            </span>
+            <span id="headerUserName" class="hidden sm:inline font-semibold text-parchment max-w-[110px] truncate">Kirish</span>
+          </button>
+
+          <button type="button" onclick="navigateTo('booking')" class="scissor-btn px-3.5 sm:px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 shrink-0">
+            <svg class="w-4 h-4 fill-none stroke-current stroke-[2.2]" viewBox="0 0 24 24">
+              <circle cx="6" cy="6" r="3" />
+              <circle cx="6" cy="18" r="3" />
+              <line class="blade-top" x1="20" y1="4" x2="8.12" y2="15.88" />
+              <line class="blade-bottom" x1="14.47" y1="14.48" x2="20" y2="20" />
+              <line x1="8.12" y1="8.12" x2="12" y2="12" />
+            </svg>
+            <span class="hidden sm:inline">Joy bron qilish</span>
+            <span class="sm:hidden">Bron</span>
+            <span id="headerCartBadge" class="px-1.5 py-0.5 rounded-full bg-leather text-accent text-[10px] font-extrabold">1</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile & Tablet Horizontal Page Switcher Bar -->
+    <div class="xl:hidden border-t border-accent-dim bg-mahogany/95 px-2 py-2 overflow-x-auto no-scrollbar">
+      <div class="flex items-center gap-1.5 min-w-max mx-auto">
+        <button type="button" onclick="navigateTo('home')" data-nav="home" class="nav-link px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+          <i class="fa-solid fa-house"></i> Bosh sahifa
+        </button>
+        <button type="button" onclick="navigateTo('hairstyles')" data-nav="hairstyles" class="nav-link px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+          <i class="fa-solid fa-scissors"></i> Turmaklar (56)
+        </button>
+        <button type="button" onclick="navigateTo('services')" data-nav="services" class="nav-link px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+          <i class="fa-solid fa-spa"></i> Xizmatlar &amp; SPA
+        </button>
+        <button type="button" onclick="navigateTo('barbers')" data-nav="barbers" class="nav-link px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+          <i class="fa-solid fa-user-tie"></i> Ustalar
+        </button>
+        <button type="button" onclick="navigateTo('my-bookings')" data-nav="my-bookings" class="nav-link px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+          <i class="fa-solid fa-ticket"></i> Bronlarim (<span id="mobileBookingCount">0</span>)
+        </button>
+        <button type="button" onclick="navigateTo('profile')" data-nav="profile" class="nav-link px-3 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5">
+          <i class="fa-solid fa-id-card"></i> Profil
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN MULTI-PAGE STAGE ==================== -->
+  <main class="flex-1 relative z-10">
+
+    <!-- =========================================================================
+         PAGE 1: BOSH SAHIFA (#home)
+    ========================================================================== -->
+    <section id="page-home" class="page-view active-page">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-20">
+        <!-- Hero Banner -->
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex flex-wrap items-center gap-3 px-4 py-2 rounded-full bg-mahogany border border-accent-dim text-xs">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-parchment font-semibold">Klub ochiq • 10:00 — 21:00</span>
+              <span class="text-accent/40">|</span>
+              <span class="text-accent">Toshkent, Taras Shevchenko 24</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.1] text-parchment">
+              Qaychi aniqligi, <span class="text-accent">Ustara</span> san’ati va Erkaklar SPA klubi.
+            </h1>
+
+            <p class="text-stone-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+              <strong class="text-accent-light">56 xil professional soch turmagi</strong>ni haqiqiy rasmlari bilan oldi, yon va orqa ko‘rinishlarida tanlang, <strong class="text-parchment">bosh massaji va yuz tozalash</strong> xizmatlarini qo‘shing hamda <strong class="text-parchment">Uzcard / Humo / Visa</strong> orqali joyingizni band qiling.
+            </p>
+
+            <!-- Custom Scissor & Razor Action Buttons -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <button type="button" onclick="navigateTo('hairstyles')" class="scissor-btn px-7 py-4 rounded-2xl font-bold text-sm sm:text-base flex items-center gap-3">
+                <svg class="w-5 h-5 fill-none stroke-current stroke-[2.2]" viewBox="0 0 24 24">
+                  <circle cx="6" cy="6" r="3" />
+                  <circle cx="6" cy="18" r="3" />
+                  <line class="blade-top" x1="20" y1="4" x2="8.12" y2="15.88" />
+                  <line class="blade-bottom" x1="14.47" y1="14.48" x2="20" y2="20" />
+                  <line x1="8.12" y1="8.12" x2="12" y2="12" />
+                </svg>
+                <span>56 ta soch turmagini ko‘rish</span>
+              </button>
+
+              <button type="button" onclick="navigateTo('services')" class="razor-btn px-8 py-4 text-sm sm:text-base font-bold flex items-center gap-3">
+                <i class="fa-solid fa-spa text-accent"></i>
+                <span>Massaj &amp; Yuz tozalash</span>
+              </button>
+            </div>
+
+            <!-- Craftsmanship Highlights -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-6 border-t border-accent-dim max-w-2xl">
+              <div>
+                <span class="font-display text-2xl sm:text-3xl font-bold text-accent">56</span>
+                <p class="text-xs text-stone-400 mt-1">Haqiqiy rasmli turmak</p>
+              </div>
+              <div>
+                <span class="font-display text-2xl sm:text-3xl font-bold text-parchment">18+</span>
+                <p class="text-xs text-stone-400 mt-1">Massaj &amp; SPA ritual</p>
+              </div>
+              <div>
+                <span class="font-display text-2xl sm:text-3xl font-bold text-crimson">4.98★</span>
+                <p class="text-xs text-stone-400 mt-1">1 500+ mijoz bahosi</p>
+              </div>
+              <div>
+                <span class="font-display text-2xl sm:text-3xl font-bold text-accent-light">5%</span>
+                <p class="text-xs text-stone-400 mt-1">VIP Keshbek bonusi</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Visual Frame -->
+          <div class="lg:col-span-5">
+            <div class="relative rounded-[2rem] bg-mahogany border-2 border-accent-dim p-3 shadow-2xl">
+              <div class="relative rounded-2xl overflow-hidden aspect-[4/4.6]">
+                <img
+                  src="./assets/images/club/hero.jpg"
+                  alt="Qaychi va Ustara Barber Club"
+                  class="w-full h-full object-cover object-top"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-leather via-leather/20 to-transparent"></div>
+                <div class="absolute top-4 left-4 px-3 py-1.5 rounded-xl bg-leather/85 backdrop-blur border border-accent-dim text-[11px] font-bold text-accent-light flex items-center gap-2">
+                  <i class="fa-solid fa-shield-virus text-emerald-400"></i> 100% Steril Asboblar
+                </div>
+                <div class="absolute bottom-4 left-4 right-4 p-4 rounded-2xl bg-leather/90 backdrop-blur-md border border-accent-dim flex items-center justify-between gap-3">
+                  <div>
+                    <span class="text-[10px] uppercase tracking-widest text-accent font-bold">Navbatsiz xizmat</span>
+                    <h3 class="font-serif text-lg font-bold text-parchment">Karta orqali onlayn bron</h3>
+                    <p class="text-xs text-stone-400">Uzcard, Humo va Visa qabul qilinadi</p>
+                  </div>
+                  <button type="button" onclick="navigateTo('booking')" class="scissor-btn w-12 h-12 rounded-xl flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-scissors"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Navigation Cards -->
+        <div class="pt-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.26em] text-accent font-bold">Eksklyuziv Xizmatlar</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-parchment mt-1">Klub Bo‘limlari</h2>
+            </div>
+            <span class="text-xs text-stone-400">Kerakli bo‘limni tanlang</span>
+          </div>
+
+          <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div onclick="navigateTo('hairstyles')" class="club-card cursor-pointer group p-6 rounded-3xl">
+              <div class="w-12 h-12 rounded-2xl bg-accent-soft border border-accent-dim text-accent flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
+                <i class="fa-solid fa-scissors"></i>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-parchment group-hover:text-accent transition">56 Ta Soch Turmagi</h3>
+              <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Har bir turmakning oldi, yon va orqa tomon haqiqiy ko‘rinishlarini solishtiring.</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-accent mt-4">Katalogga o‘tish <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+
+            <div onclick="navigateTo('services')" class="club-card cursor-pointer group p-6 rounded-3xl">
+              <div class="w-12 h-12 rounded-2xl bg-crimson/15 border border-crimson/40 text-crimson flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
+                <i class="fa-solid fa-spa"></i>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-parchment group-hover:text-accent transition">Massaj &amp; Yuz Tozalash</h3>
+              <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Bosh va yelka massaji, Black Mask, bug‘li yuz tozalash va VIP paketlar.</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-accent mt-4">Xizmatlarni ko‘rish <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+
+            <div onclick="navigateTo('barbers')" class="club-card cursor-pointer group p-6 rounded-3xl">
+              <div class="w-12 h-12 rounded-2xl bg-accent-soft border border-accent-dim text-accent flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
+                <i class="fa-solid fa-user-tie"></i>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-parchment group-hover:text-accent transition">Usta Barberlar</h3>
+              <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">Top-barberlar, fade ustalari va SPA-massaj mutaxassislari jamoasi.</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-accent mt-4">Ustalarni ko‘rish <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+
+            <div onclick="navigateTo('profile')" class="club-card cursor-pointer group p-6 rounded-3xl border-accent/40">
+              <div class="w-12 h-12 rounded-2xl bg-accent text-leather flex items-center justify-center text-xl mb-4 group-hover:scale-110 transition">
+                <i class="fa-solid fa-id-card"></i>
+              </div>
+              <h3 class="font-serif text-lg font-bold text-accent-light">Profil &amp; VIP Kabinet</h3>
+              <p class="text-xs text-stone-300 mt-1.5 leading-relaxed">Shaxsiy sozlamalar, tema rangi, saqlangan karta va keshbek balansingiz.</p>
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold text-parchment mt-4">Profilga kirish <i class="fa-solid fa-arrow-right"></i></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Featured Signature Hairstyles Showcase -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.26em] text-accent font-bold">Eng Ommabop Tanlovlar</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-parchment mt-1">Top 6 Mashhur Soch Turmaklari</h2>
+            </div>
+            <button type="button" onclick="navigateTo('hairstyles')" class="text-xs font-bold text-accent hover:underline flex items-center gap-1.5">
+              <span>Barcha 56 turmakni ko‘rish</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+
+          <div id="homeFeaturedHairstyles" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Luxury SPA & Club Standards Spotlight -->
+        <div class="grid lg:grid-cols-12 gap-8 items-center bg-mahogany/70 border border-accent-dim rounded-[2rem] p-6 sm:p-10">
+          <div class="lg:col-span-5 space-y-5">
+            <span class="text-[11px] uppercase tracking-[0.26em] text-accent font-bold">Erkaklar SPA &amp; Relaks</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-extrabold text-parchment leading-snug">
+              Shunchaki soch olish emas — to‘liq hordiq rituali.
+            </h2>
+            <p class="text-sm text-stone-300 leading-relaxed">
+              Har bir tashrifingizda bepul yangi damlangan espresso yoki ko‘k choy, bug‘li issiq sochiq kompresi, avtoklavda sterilizatsiya qilingan asboblar va premium italyan kosmetikasi sizni kutadi.
+            </p>
+            <div class="grid grid-cols-2 gap-3 pt-2 text-xs">
+              <div class="p-3.5 rounded-2xl bg-leather border border-accent-dim">
+                <i class="fa-solid fa-mug-hot text-accent text-base mb-1.5 block"></i>
+                <strong class="text-parchment block">Bepul Espresso</strong>
+                <span class="text-stone-400">Har bir mijozga</span>
+              </div>
+              <div class="p-3.5 rounded-2xl bg-leather border border-accent-dim">
+                <i class="fa-solid fa-shield-halved text-emerald-400 text-base mb-1.5 block"></i>
+                <strong class="text-parchment block">Avtoklav Steril</strong>
+                <span class="text-stone-400">134°C da tozalash</span>
+              </div>
+            </div>
+            <button type="button" onclick="navigateTo('services')" class="scissor-btn px-6 py-3.5 rounded-xl font-bold text-xs sm:text-sm inline-flex items-center gap-2">
+              <i class="fa-solid fa-spa"></i>
+              <span>18 ta SPA xizmatini ko‘rish</span>
+            </button>
+          </div>
+
+          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-accent-dim group">
+              <img src="./assets/images/club/spa-massage.jpg" alt="Issiq toshli bosh va chakka massaji" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-leather/90 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3">
+                <span class="text-[10px] uppercase tracking-widest text-accent font-bold">Massaj &amp; Relaks</span>
+                <p class="font-serif text-sm font-bold text-parchment">Issiq toshlar &amp; Bosh massaji</p>
+              </div>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-accent-dim group">
+              <img src="./assets/images/club/spa-facial.jpg" alt="Yuzni chuqur tozalash SPA" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-leather/90 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3">
+                <span class="text-[10px] uppercase tracking-widest text-accent font-bold">Kosmetologiya</span>
+                <p class="font-serif text-sm font-bold text-parchment">Bug‘li tozalash &amp; Black Mask</p>
+              </div>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-accent-dim group">
+              <img src="./assets/images/club/spa-beard.jpg" alt="Royal Hot Towel Shave" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-leather/90 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3">
+                <span class="text-[10px] uppercase tracking-widest text-accent font-bold">Ustara San’ati</span>
+                <p class="font-serif text-sm font-bold text-parchment">Qirollik Soqol Ritual</p>
+              </div>
+            </div>
+            <div class="relative rounded-2xl overflow-hidden aspect-[4/3] border border-accent-dim group">
+              <img src="./assets/images/club/interior-1.jpg" alt="Qaychi va Ustara klubi interyeri" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" loading="lazy" />
+              <div class="absolute inset-0 bg-gradient-to-t from-leather/90 via-transparent to-transparent"></div>
+              <div class="absolute bottom-3 left-3 right-3">
+                <span class="text-[10px] uppercase tracking-widest text-accent font-bold">Klub Atmosferasi</span>
+                <p class="font-serif text-sm font-bold text-parchment">Taras Shevchenko 24</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Client Reviews -->
+        <div>
+          <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.26em] text-accent font-bold">Mijozlar Fikri</span>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-parchment mt-1">Klub Mehmonlari Sharhlari</h2>
+            </div>
+            <span class="text-xs text-stone-400">O‘rtacha reyting: <strong class="text-accent">4.98 / 5.0</strong></span>
+          </div>
+
+          <div id="homeReviewsGrid" class="grid md:grid-cols-3 gap-6">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+
+        <!-- Location & Working Hours Banner -->
+        <div class="club-card rounded-[2rem] p-6 sm:p-9 grid md:grid-cols-12 gap-6 items-center">
+          <div class="md:col-span-7 space-y-3">
+            <span class="text-[11px] uppercase tracking-[0.25em] text-accent font-bold">Manzil va Aloqa</span>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-parchment">Toshkent markazida sizni kutamiz</h2>
+            <p class="text-sm text-stone-300">
+              <i class="fa-solid fa-location-dot text-accent mr-2"></i>Toshkent shahri, Mirobod tumani, Taras Shevchenko ko‘chasi, 24-uy (Ming O‘rik metrosidan 3 daqiqa)
+            </p>
+            <div class="flex flex-wrap gap-4 pt-2 text-xs text-stone-300">
+              <span><i class="fa-regular fa-clock text-accent mr-1.5"></i>Har kuni: 10:00 — 21:00</span>
+              <a href="tel:+998908598283" class="hover:text-accent transition"><i class="fa-solid fa-phone text-accent mr-1.5"></i>+998 90 859 82 83</a>
+              <a href="https://t.me/998908598283" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition"><i class="fa-brands fa-telegram text-accent mr-1.5"></i>Telegram</a>
+              <a href="https://instagram.com/fahr1ddinov_" target="_blank" rel="noopener noreferrer" class="hover:text-accent transition"><i class="fa-brands fa-instagram text-accent mr-1.5"></i>@fahr1ddinov_</a>
+              <span><i class="fa-solid fa-square-parking text-accent mr-1.5"></i>Bepul VIP avtoturargoh</span>
+            </div>
+          </div>
+          <div class="md:col-span-5 flex flex-wrap md:justify-end gap-3">
+            <button type="button" onclick="navigateTo('booking')" class="scissor-btn px-6 py-3.5 rounded-xl font-bold text-sm flex items-center gap-2">
+              <i class="fa-solid fa-calendar-check"></i>
+              <span>Joy band qilish</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 2: 56 TA SOCH TURMAKLARI KATALOGI (#hairstyles)
+    ========================================================================== -->
+    <section id="page-hairstyles" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <!-- Page Header & Search -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-accent-dim">
+          <div>
+            <div class="flex items-center gap-2 text-xs text-accent mb-2">
+              <button type="button" onclick="navigateTo('home')" class="hover:underline">Bosh sahifa</button>
+              <span>/</span>
+              <span class="text-stone-400">Soch turmaklari katalogi (56 xil)</span>
+            </div>
+            <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-parchment">
+              Soch Turmaklari <span class="text-accent">(56 Xil • 3 Rakursda)</span>
+            </h1>
+            <p class="text-stone-400 text-sm sm:text-base mt-2 max-w-2xl">
+              Har bir turmak kartasida <strong class="text-parchment">haqiqiy rasm</strong> orqali <strong class="text-parchment">Oldi</strong>, <strong class="text-parchment">Yon tomon (Fade)</strong> va <strong class="text-parchment">Orqa tomon (Ensa)</strong> ko‘rinishlarini solishtiring.
+            </p>
+          </div>
+
+          <!-- Search + Filters -->
+          <div class="grid sm:grid-cols-3 gap-3 w-full lg:w-auto">
+            <div class="sm:col-span-1">
+              <label class="block text-[11px] uppercase tracking-wider text-accent font-bold mb-1.5">Qidirish</label>
+              <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-accent text-xs"></i>
+                <input
+                  type="text"
+                  id="hairSearchInput"
+                  oninput="handleHairSearch(this.value)"
+                  placeholder="Fade, Mullet, Crop..."
+                  class="w-full lg:w-52 pl-9 pr-3 py-2.5 rounded-xl bg-mahogany border border-accent-dim focus:border-accent text-parchment text-xs outline-none"
+                />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-accent font-bold mb-1.5">Yuz shakli</label>
+              <select id="hairFaceFilter" onchange="handleFaceFilter(this.value)" class="w-full px-3 py-2.5 rounded-xl bg-mahogany border border-accent-dim focus:border-accent text-parchment text-xs outline-none">
+                <option value="all">Barcha yuzlar</option>
+                <option value="Oval">Oval</option>
+                <option value="Kvadrat">Kvadrat</option>
+                <option value="Dumaloq">Dumaloq</option>
+                <option value="Cho‘zinchoq">Cho‘zinchoq</option>
+                <option value="Yuraksimon">Yuraksimon</option>
+                <option value="Uchburchak">Uchburchak</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] uppercase tracking-wider text-accent font-bold mb-1.5">Saralash</label>
+              <select id="hairSortSelect" onchange="handleHairSort(this.value)" class="w-full px-3 py-2.5 rounded-xl bg-mahogany border border-accent-dim focus:border-accent text-parchment text-xs outline-none">
+                <option value="default">Tartib raqami (1–56)</option>
+                <option value="price-asc">Narx: Arzonroq</option>
+                <option value="price-desc">Narx: Qimmatroq</option>
+                <option value="mins-asc">Vaqt: Tezroq</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clipper Guard / Comb Notch Category Filters -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mt-6">
+          <div class="flex flex-wrap gap-2" id="combFilterContainer">
+            <button type="button" onclick="filterHairstyles('all')" data-cat="all" class="comb-tab active px-3.5 py-2 rounded-xl text-xs font-bold text-parchment">
+              <i class="fa-solid fa-layer-group text-accent mr-1"></i>Barchasi (56)
+            </button>
+            <button type="button" onclick="filterHairstyles('fade')" data-cat="fade" class="comb-tab px-3.5 py-2 rounded-xl text-xs font-bold text-stone-300">
+              #1 Fade &amp; Taper (14)
+            </button>
+            <button type="button" onclick="filterHairstyles('crop')" data-cat="crop" class="comb-tab px-3.5 py-2 rounded-xl text-xs font-bold text-stone-300">
+              #2 Crop &amp; Fringe (10)
+            </button>
+            <button type="button" onclick="filterHairstyles('klassik')" data-cat="klassik" class="comb-tab px-3.5 py-2 rounded-xl text-xs font-bold text-stone-300">
+              #3 Klassik &amp; Pompadour (10)
+            </button>
+            <button type="button" onclick="filterHairstyles('uzun')" data-cat="uzun" class="comb-tab px-3.5 py-2 rounded-xl text-xs font-bold text-stone-300">
+              #4 Uzun &amp; Jingalak (10)
+            </button>
+            <button type="button" onclick="filterHairstyles('kreativ')" data-cat="kreativ" class="comb-tab px-3.5 py-2 rounded-xl text-xs font-bold text-stone-300">
+              #5 Kreativ, Mullet &amp; Soqol (12)
+            </button>
+            <button type="button" onclick="toggleFavOnlyFilter()" id="favOnlyBtn" class="comb-tab px-3.5 py-2 rounded-xl text-xs font-bold text-stone-300">
+              <i class="fa-solid fa-heart text-crimson mr-1"></i>Sevimlilar (<span id="favFilterCount">0</span>)
+            </button>
+          </div>
+
+          <span id="hairCountStatus" class="text-xs text-stone-400 font-medium">Jami: 56 ta turmak</span>
+        </div>
+
+        <!-- 3-Angle Hairstyle Cards Grid -->
+        <div id="hairstyleCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 mt-7">
+          <!-- Rendered by JS -->
+        </div>
+
+        <!-- Pagination Controls -->
+        <div id="hairPaginationBar" class="mt-10 flex flex-wrap items-center justify-center gap-2">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 3: XIZMATLAR, MASSAJ VA YUZNI TOZALASH (#services)
+    ========================================================================== -->
+    <section id="page-services" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-accent-dim">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-accent">Barber &amp; Erkaklar SPA Menyusi</span>
+            <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-parchment mt-2">
+              Xizmatlar, <span class="text-accent">Massaj va Yuz Tozalash</span>
+            </h1>
+            <p class="text-stone-400 text-sm mt-2 max-w-2xl">
+              Bir nechta xizmatni birga tanlang (masalan: <strong class="text-parchment">Soch olish + Yuzni chuqur tozalash + Bosh massaji</strong>) — umumiy narx va vaqt avtomatik hisoblanadi.
+            </p>
+          </div>
+
+          <!-- Selected Services Floating Summary Pill -->
+          <div class="p-4 rounded-2xl bg-mahogany border border-accent-dim flex items-center gap-4 shrink-0">
+            <div>
+              <span class="text-[10px] uppercase tracking-wider text-stone-400 block">Tanlangan xizmatlar (<span id="srvSelectedCount">1</span> ta)</span>
+              <span id="srvSelectedTotal" class="font-display text-lg font-extrabold text-accent">100 000 so‘m</span>
+            </div>
+            <button type="button" onclick="navigateTo('booking')" class="scissor-btn px-4 py-2.5 rounded-xl font-bold text-xs flex items-center gap-2">
+              <i class="fa-solid fa-scissors"></i>
+              <span>Bron sahifasiga</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- SPA Visual Strip -->
+        <div class="grid sm:grid-cols-3 gap-4 mt-7">
+          <div class="relative rounded-2xl overflow-hidden h-36 border border-accent-dim">
+            <img src="./assets/images/club/spa-massage.jpg" alt="Massaj xizmati" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-r from-leather/90 via-leather/45 to-transparent flex items-center p-4">
+              <div>
+                <span class="text-[10px] font-bold uppercase text-accent">Relaks</span>
+                <h3 class="font-serif text-base font-bold text-parchment">Bosh &amp; Yelka Massaji</h3>
+              </div>
+            </div>
+          </div>
+          <div class="relative rounded-2xl overflow-hidden h-36 border border-accent-dim">
+            <img src="./assets/images/club/spa-facial.jpg" alt="Yuz tozalash" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-r from-leather/90 via-leather/45 to-transparent flex items-center p-4">
+              <div>
+                <span class="text-[10px] font-bold uppercase text-accent">SPA Terapiya</span>
+                <h3 class="font-serif text-base font-bold text-parchment">Black Mask &amp; 24K Gold</h3>
+              </div>
+            </div>
+          </div>
+          <div class="relative rounded-2xl overflow-hidden h-36 border border-accent-dim">
+            <img src="./assets/images/club/spa-beard.jpg" alt="Soqol va ustara" class="w-full h-full object-cover" loading="lazy" />
+            <div class="absolute inset-0 bg-gradient-to-r from-leather/90 via-leather/45 to-transparent flex items-center p-4">
+              <div>
+                <span class="text-[10px] font-bold uppercase text-accent">Ustara</span>
+                <h3 class="font-serif text-base font-bold text-parchment">Hot Towel Soqol Dizayni</h3>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service Category Tabs -->
+        <div class="flex flex-wrap gap-2 mt-7" id="serviceCategoryTabs">
+          <button type="button" onclick="filterServicesByCat('all')" data-scat="all" class="comb-tab active px-4 py-2.5 rounded-xl text-xs font-bold text-parchment">
+            Barcha xizmatlar (18)
+          </button>
+          <button type="button" onclick="filterServicesByCat('massage')" data-scat="massage" class="comb-tab px-4 py-2.5 rounded-xl text-xs font-bold text-stone-300">
+            <i class="fa-solid fa-hands text-accent mr-1.5"></i>Bosh &amp; Yelka Massaji (4)
+          </button>
+          <button type="button" onclick="filterServicesByCat('facial')" data-scat="facial" class="comb-tab px-4 py-2.5 rounded-xl text-xs font-bold text-stone-300">
+            <i class="fa-solid fa-sparkles text-accent mr-1.5"></i>Yuzni Tozalash &amp; SPA (4)
+          </button>
+          <button type="button" onclick="filterServicesByCat('beard')" data-scat="beard" class="comb-tab px-4 py-2.5 rounded-xl text-xs font-bold text-stone-300">
+            <i class="fa-solid fa-user-check text-accent mr-1.5"></i>Soqol &amp; Ustara (3)
+          </button>
+          <button type="button" onclick="filterServicesByCat('haircut')" data-scat="haircut" class="comb-tab px-4 py-2.5 rounded-xl text-xs font-bold text-stone-300">
+            <i class="fa-solid fa-scissors text-accent mr-1.5"></i>Soch &amp; Styling (4)
+          </button>
+          <button type="button" onclick="filterServicesByCat('vip')" data-scat="vip" class="comb-tab px-4 py-2.5 rounded-xl text-xs font-bold text-stone-300">
+            <i class="fa-solid fa-crown text-accent mr-1.5"></i>VIP Komplekslar (3)
+          </button>
+        </div>
+
+        <!-- Services Grid -->
+        <div id="servicesMenuList" class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-8">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 4: USTA BARBERLAR & SPA MUTAXASSISLARI (#barbers)
+    ========================================================================== -->
+    <section id="page-barbers" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-accent-dim">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-accent">Klub Ustalar Jamoasi</span>
+            <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-parchment mt-2">
+              Tajribali <span class="text-accent">Usta Barberlar &amp; SPA Ustalar</span>
+            </h1>
+          </div>
+          <p class="text-stone-400 text-sm max-w-md">
+            O‘zingizga ma’qul ustani tanlang — tugmani bosganingizda avtomatik ravishda bron sahifasida shu usta belgilanadi.
+          </p>
+        </div>
+
+        <div id="barbersCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-7 mt-8">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 5: ONLAYN BRON VA KARTA ORQALI TO'LOV (#booking)
+    ========================================================================== -->
+    <section id="page-booking" class="page-view">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div class="pb-8 border-b border-accent-dim mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-accent">Onlayn Qabul &amp; Kassa</span>
+            <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-parchment mt-1">
+              Joyni Bron Qilish va <span class="text-accent">Karta To‘lovi</span>
+            </h1>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="navigateTo('hairstyles')" class="text-xs font-semibold text-accent hover:underline flex items-center gap-1.5">
+              <i class="fa-solid fa-scissors"></i> Soch turmagini o‘zgartirish
+            </button>
+            <span class="text-stone-600">|</span>
+            <button type="button" onclick="navigateTo('services')" class="text-xs font-semibold text-accent hover:underline flex items-center gap-1.5">
+              <i class="fa-solid fa-spa"></i> Massaj / Yuz tozalash qo‘shish
+            </button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Left 7 Cols: 3-Step Booking Studio -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Step 1: Haircut + Extra Spa/Massage Services + Barber -->
+            <div class="club-card rounded-3xl p-6 space-y-5">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-lg bg-accent text-leather font-display font-extrabold text-sm flex items-center justify-center">I</span>
+                <h2 class="font-serif text-xl font-bold text-parchment">Soch turmagi, Qo‘shimcha SPA xizmatlar va Usta</h2>
+              </div>
+
+              <!-- Live Selected Hairstyle & Barber Preview -->
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div class="p-3 rounded-2xl bg-leather border border-accent-dim flex items-center gap-3">
+                  <img id="bookingHairPreviewImg" src="./assets/images/hairstyles/01.jpg" alt="Tanlangan turmak" class="w-16 h-16 rounded-xl object-cover object-top shrink-0 border border-accent-dim" />
+                  <div class="min-w-0 flex-1">
+                    <label class="block text-[10px] uppercase tracking-wider text-accent font-bold mb-1">Asosiy soch turmagi</label>
+                    <select id="bookingHaircutSelect" onchange="updateBookingSummary()" class="w-full px-2.5 py-2 rounded-lg bg-mahogany border border-accent-dim focus:border-accent text-parchment text-xs outline-none">
+                      <!-- Populated via JS -->
+                    </select>
+                  </div>
+                </div>
+
+                <div class="p-3 rounded-2xl bg-leather border border-accent-dim flex items-center gap-3">
+                  <img id="bookingBarberPreviewImg" src="./assets/images/barbers/jasur.jpg" alt="Tanlangan usta" class="w-16 h-16 rounded-xl object-cover object-top shrink-0 border border-accent-dim" />
+                  <div class="min-w-0 flex-1">
+                    <label class="block text-[10px] uppercase tracking-wider text-accent font-bold mb-1">Usta-barber</label>
+                    <select id="bookingBarberSelect" onchange="handleBarberChange()" class="w-full px-2.5 py-2 rounded-lg bg-mahogany border border-accent-dim focus:border-accent text-parchment text-xs outline-none">
+                      <!-- Populated via JS -->
+                    </select>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Add-on Services -->
+              <div class="pt-3 border-t border-accent-dim">
+                <div class="flex items-center justify-between mb-2.5">
+                  <label class="text-xs font-bold text-accent uppercase tracking-wider">Qo‘shimcha xizmatlar (Massaj, Yuz tozalash, Soqol)</label>
+                  <button type="button" onclick="navigateTo('services')" class="text-[11px] text-stone-400 hover:text-accent underline">Barchasini ko‘rish (18)</button>
+                </div>
+                <div id="bookingAddonChips" class="grid sm:grid-cols-2 gap-2.5">
+                  <!-- Populated via JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 2: Date & Time -->
+            <div class="club-card rounded-3xl p-6">
+              <div class="flex items-center gap-3 mb-5">
+                <span class="w-8 h-8 rounded-lg bg-accent text-leather font-display font-extrabold text-sm flex items-center justify-center">II</span>
+                <h2 class="font-serif text-xl font-bold text-parchment">Kun va soatni belgilang</h2>
+              </div>
+
+              <div id="dateStrip" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-2 mb-5">
+                <!-- Populated via JS -->
+              </div>
+
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="text-xs font-medium text-stone-400">Bo‘sh vaqtlar</span>
+                <span class="text-[11px] text-stone-500">Chizilgan vaqtlar band</span>
+              </div>
+              <div id="timeSlotsGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5">
+                <!-- Populated via JS -->
+              </div>
+            </div>
+
+            <!-- Step 3: Client + Card Payment -->
+            <div class="club-card rounded-3xl p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-accent text-leather font-display font-extrabold text-sm flex items-center justify-center">III</span>
+                  <h2 class="font-serif text-xl font-bold text-parchment">Mijoz ma’lumotlari va Karta to‘lovi</h2>
+                </div>
+                <span id="bookingAuthBadge" class="text-[11px] text-emerald-400 font-semibold hidden">
+                  <i class="fa-solid fa-circle-check mr-1"></i>Profildan to‘ldirildi
+                </span>
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-4 mb-6">
+                <div>
+                  <label class="block text-xs font-medium text-stone-400 mb-1.5">Ism va familiyangiz *</label>
+                  <input type="text" id="clientName" placeholder="Masalan: Azizbek Rahmonov" oninput="syncCardHolderName()" class="w-full px-4 py-3.5 rounded-xl bg-leather border border-accent-dim focus:border-accent text-parchment text-sm outline-none" />
+                </div>
+                <div>
+                  <label class="block text-xs font-medium text-stone-400 mb-1.5">Telefon raqamingiz *</label>
+                  <input type="tel" id="clientPhone" placeholder="+998 90 123 45 67" maxlength="17" oninput="formatUzbekPhone(this)" class="w-full px-4 py-3.5 rounded-xl bg-leather border border-accent-dim focus:border-accent text-parchment font-mono text-sm outline-none" />
+                </div>
+              </div>
+
+              <!-- Payment Type Selector -->
+              <label class="block text-xs font-medium text-stone-400 mb-2">To‘lov usulini tanlang</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-6">
+                <button type="button" onclick="setPaymentOption('full')" id="payOpt-full" class="p-3.5 rounded-xl border border-accent bg-accent-soft text-left transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-accent-light">100% To‘liq to‘lov</span>
+                    <i class="fa-solid fa-circle-check text-accent text-sm"></i>
+                  </div>
+                  <p class="text-[11px] text-stone-300 mt-1">Karta orqali to‘liq</p>
+                </button>
+
+                <button type="button" onclick="setPaymentOption('deposit')" id="payOpt-deposit" class="p-3.5 rounded-xl border border-stone-800 bg-leather text-left transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-parchment">30% Oldindan</span>
+                    <i class="fa-regular fa-circle text-stone-500 text-sm"></i>
+                  </div>
+                  <p class="text-[11px] text-stone-400 mt-1">Joyni kafolatlash (zaklat)</p>
+                </button>
+
+                <button type="button" onclick="setPaymentOption('cash')" id="payOpt-cash" class="p-3.5 rounded-xl border border-stone-800 bg-leather text-left transition">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-parchment">Joyida to‘lash</span>
+                    <i class="fa-regular fa-circle text-stone-500 text-sm"></i>
+                  </div>
+                  <p class="text-[11px] text-stone-400 mt-1">Salonda naqd / terminal</p>
+                </button>
+              </div>
+
+              <!-- 3D Virtual Bank Card & Inputs -->
+              <div id="cardPaymentSection" class="space-y-5 pt-4 border-t border-accent-dim">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-stone-300 flex items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-emerald-400"></i>
+                    Himoyalangan bank kartasi to‘lovi (Demo)
+                  </span>
+                  <div class="flex items-center gap-1.5 text-[10px] font-bold">
+                    <button type="button" id="useSavedCardBtn" onclick="applySavedCardToBooking()" class="hidden px-2.5 py-1 rounded bg-accent text-leather hover:brightness-110 transition">
+                      <i class="fa-solid fa-bolt mr-1"></i>Saqlangan karta
+                    </button>
+                    <span class="px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 border border-sky-500/30">UZCARD</span>
+                    <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">HUMO</span>
+                    <span class="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">VISA</span>
+                  </div>
+                </div>
+
+                <!-- 3D Card -->
+                <div id="virtualCardPreview" class="bank-card rounded-2xl p-5 sm:p-6 max-w-md mx-auto">
+                  <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-2">
+                      <div class="w-9 h-7 rounded-md bg-gradient-to-tr from-brass-dark to-brass-light flex items-center justify-center">
+                        <div class="w-5 h-4 border border-leather/40 rounded-sm"></div>
+                      </div>
+                      <i class="fa-solid fa-wifi rotate-90 text-stone-400 text-sm"></i>
+                    </div>
+                    <span id="cardSystemBadge" class="font-display text-sm font-extrabold tracking-wider text-accent">UZCARD / HUMO</span>
+                  </div>
+
+                  <div id="previewCardNumber" class="font-mono text-lg sm:text-xl tracking-[0.18em] text-parchment font-semibold mb-5">
+                    8600 •••• •••• 0000
+                  </div>
+
+                  <div class="flex items-end justify-between text-xs">
+                    <div>
+                      <span class="text-[10px] uppercase tracking-wider text-stone-400 block">Karta egasi</span>
+                      <span id="previewCardHolder" class="font-semibold text-parchment tracking-wide uppercase">AZIZBEK RAHMONOV</span>
+                    </div>
+                    <div class="text-right">
+                      <span class="text-[10px] uppercase tracking-wider text-stone-400 block">Muddati</span>
+                      <span id="previewCardExpiry" class="font-mono font-semibold text-parchment">09/28</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Card Inputs -->
+                <div class="grid sm:grid-cols-12 gap-4">
+                  <div class="sm:col-span-7">
+                    <label class="block text-xs font-medium text-stone-400 mb-1.5">Karta raqami (16 raqam)</label>
+                    <div class="relative">
+                      <input type="text" id="cardNumberInput" maxlength="19" placeholder="8600 0000 0000 0000" oninput="handleCardNumberInput(this)" class="w-full pl-4 pr-16 py-3.5 rounded-xl bg-leather border border-accent-dim focus:border-accent text-parchment font-mono text-sm outline-none" />
+                      <button type="button" onclick="fillDemoCard()" class="absolute right-2 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-accent-soft hover:bg-accent text-accent hover:text-leather text-[11px] font-bold transition">
+                        Demo
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="sm:col-span-3">
+                    <label class="block text-xs font-medium text-stone-400 mb-1.5">Muddati (MM/YY)</label>
+                    <input type="text" id="cardExpiryInput" maxlength="5" placeholder="09/28" oninput="handleCardExpiryInput(this)" class="w-full px-4 py-3.5 rounded-xl bg-leather border border-accent-dim focus:border-accent text-parchment font-mono text-sm outline-none" />
+                  </div>
+
+                  <div class="sm:col-span-2" id="cvvFieldWrapper">
+                    <label class="block text-xs font-medium text-stone-400 mb-1.5">CVV</label>
+                    <input type="password" id="cardCvvInput" maxlength="3" placeholder="•••" class="w-full px-3 py-3.5 rounded-xl bg-leather border border-accent-dim focus:border-accent text-parchment font-mono text-sm text-center outline-none" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: Brass Check & Scissor Submit -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class="club-card border-2 border-accent-dim rounded-3xl p-6 sm:p-7 shadow-2xl">
+              <div class="flex items-center justify-between pb-4 border-b border-accent-dim">
+                <h3 class="font-display text-lg font-bold text-parchment">Buyurtma Cheki</h3>
+                <span class="px-2.5 py-1 rounded-lg bg-crimson/20 border border-crimson/40 text-crimson text-xs font-bold">QAYCHI &amp; USTARA</span>
+              </div>
+
+              <!-- Selected Items Breakdown -->
+              <div id="summaryItemsList" class="py-4 border-b border-accent-dim space-y-2.5 text-xs sm:text-sm">
+                <!-- Populated via JS -->
+              </div>
+
+              <div class="space-y-3 py-4 text-sm">
+                <div class="flex justify-between gap-4">
+                  <span class="text-stone-400">Umumiy davomiyligi:</span>
+                  <span id="summaryDuration" class="text-stone-200 font-semibold">50 daqiqa</span>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <span class="text-stone-400">Usta-barber:</span>
+                  <span id="summaryBarberName" class="text-parchment font-semibold">Jasur Karimov</span>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <span class="text-stone-400">Sana va vaqt:</span>
+                  <span id="summaryDateTime" class="text-accent font-bold">Bugun, 14:00</span>
+                </div>
+                <div class="flex justify-between gap-4">
+                  <span class="text-stone-400">To‘lov turi:</span>
+                  <span id="summaryPayMethod" class="text-stone-200">100% To‘liq to‘lov</span>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-accent-dim space-y-2">
+                <div class="flex justify-between text-xs text-stone-400">
+                  <span>Jami xizmatlar narxi:</span>
+                  <span id="summaryFullPrice">100 000 so‘m</span>
+                </div>
+                <div class="flex justify-between text-xs text-emerald-400">
+                  <span>VIP Keshbek bonusi (+5%):</span>
+                  <span id="summaryCashback">+5 000 so‘m</span>
+                </div>
+                <div class="flex items-baseline justify-between pt-1">
+                  <span class="text-sm font-semibold text-parchment">To‘lanadigan summa:</span>
+                  <span id="summaryPayNowPrice" class="font-display text-2xl sm:text-3xl font-extrabold text-accent">100 000 so‘m</span>
+                </div>
+              </div>
+
+              <!-- Animated Scissor Checkout Button -->
+              <button type="button" onclick="initiateBookingSubmit()" class="w-full mt-6 scissor-btn py-4 px-6 rounded-2xl font-bold text-base flex items-center justify-center gap-3">
+                <svg class="w-5 h-5 fill-none stroke-current stroke-[2.2]" viewBox="0 0 24 24">
+                  <circle cx="6" cy="6" r="3" />
+                  <circle cx="6" cy="18" r="3" />
+                  <line class="blade-top" x1="20" y1="4" x2="8.12" y2="15.88" />
+                  <line class="blade-bottom" x1="14.47" y1="14.48" x2="20" y2="20" />
+                  <line x1="8.12" y1="8.12" x2="12" y2="12" />
+                </svg>
+                <span id="submitBtnText">To‘lash va Joyni Bron Qilish</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 6: MENING BRONLARIM (#my-bookings)
+    ========================================================================== -->
+    <section id="page-my-bookings" class="page-view">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-accent-dim mb-8">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.25em] text-accent">Shaxsiy Chiptalar</span>
+            <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-parchment mt-1">
+              Mening <span class="text-accent">Bronlarim va Chiptalar</span>
+            </h1>
+          </div>
+          <button type="button" onclick="navigateTo('booking')" class="scissor-btn px-5 py-3 rounded-xl font-bold text-xs sm:text-sm flex items-center gap-2 self-start">
+            <i class="fa-solid fa-plus"></i>
+            <span>Yangi bron qilish</span>
+          </button>
+        </div>
+
+        <div id="myBookingsContainer" class="space-y-5">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         PAGE 7: PROFIL VA SOZLAMALAR (#profile)
+    ========================================================================== -->
+    <section id="page-profile" class="page-view">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14">
+        <!-- Guest State Prompt -->
+        <div id="profileGuestView" class="hidden club-card rounded-[2rem] p-10 sm:p-14 text-center space-y-5 max-w-2xl mx-auto">
+          <div class="w-20 h-20 rounded-3xl bg-accent-soft border border-accent-dim text-accent flex items-center justify-center mx-auto text-3xl">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <h1 class="font-display text-3xl font-extrabold text-parchment">Shaxsiy Profilga Kiring</h1>
+          <p class="text-sm text-stone-400 leading-relaxed">
+            Telefon raqamingiz bilan akaunt oching va bonus keshbek, sevimli soch turmaklari, saqlangan karta hamda dizayn sozlamalaridan foydalaning.
+          </p>
+          <button type="button" onclick="openAuthGate('register')" class="scissor-btn px-8 py-4 rounded-2xl font-bold text-sm inline-flex items-center gap-2.5">
+            <i class="fa-solid fa-phone"></i>
+            <span>Telefon raqam bilan akaunt ochish</span>
+          </button>
+        </div>
+
+        <!-- Logged-In Profile Dashboard -->
+        <div id="profileMemberView" class="hidden space-y-8">
+          <!-- Top VIP Member Pass & Stats -->
+          <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+            <!-- VIP Member Pass -->
+            <div class="lg:col-span-7 vip-member-pass rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-6">
+              <div class="flex flex-wrap items-start justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  <div id="profileAvatarCircle" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-accent text-leather font-display font-extrabold text-2xl sm:text-3xl flex items-center justify-center shadow-lg shrink-0">
+                    AR
+                  </div>
+                  <div>
+                    <span id="profileTierBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-soft border border-accent-dim text-[11px] font-bold text-accent-light mb-1.5">
+                      <i class="fa-solid fa-crown"></i> VIP Klub A’zosi
+                    </span>
+                    <h1 id="profileFullName" class="font-display text-2xl sm:text-3xl font-extrabold text-parchment">Azizbek Rahmonov</h1>
+                    <p id="profilePhoneDisplay" class="font-mono text-xs sm:text-sm text-stone-300 mt-1">+998 90 123 45 67</p>
+                  </div>
+                </div>
+                <span id="profileMemberId" class="font-mono text-xs font-bold px-3 py-1.5 rounded-xl bg-leather/80 border border-accent-dim text-accent">
+                  #QU-VIP-1024
+                </span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-3 pt-5 border-t border-accent-dim">
+                <div>
+                  <span class="text-[10px] uppercase tracking-wider text-stone-400 block">Bonus Balans</span>
+                  <span id="profileBonusBalance" class="font-display text-lg sm:text-xl font-extrabold text-accent">0 so‘m</span>
+                </div>
+                <div>
+                  <span class="text-[10px] uppercase tracking-wider text-stone-400 block">Bronlarim</span>
+                  <span id="profileBookingsStat" class="font-display text-lg sm:text-xl font-extrabold text-parchment">0 ta</span>
+                </div>
+                <div>
+                  <span class="text-[10px] uppercase tracking-wider text-stone-400 block">Sevimlilar</span>
+                  <span id="profileFavsStat" class="font-display text-lg sm:text-xl font-extrabold text-crimson">0 ta</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Quick Actions & Style Match Card -->
+            <div class="lg:col-span-5 club-card rounded-[2rem] p-6 sm:p-7 flex flex-col justify-between gap-4">
+              <div>
+                <span class="text-[11px] uppercase tracking-widest text-accent font-bold">Sizning Stil Profilingiz</span>
+                <h3 class="font-serif text-xl font-bold text-parchment mt-1">Mos Soch Turmaklari</h3>
+                <p class="text-xs text-stone-400 mt-1.5 leading-relaxed">
+                  Yuz shaklingiz (<strong id="profileFaceLabel" class="text-parchment">Oval</strong>) va soch turingiz (<strong id="profileHairTypeLabel" class="text-parchment">Tekis</strong>) asosida katalogdagi mos turmaklarni bir bosishda ko‘ring.
+                </p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <button type="button" onclick="applyProfileFaceMatch()" class="flex-1 scissor-btn py-3 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-wand-magic-sparkles"></i>
+                  <span>Menga mos turmaklar</span>
+                </button>
+                <button type="button" onclick="logoutAccount()" class="px-4 py-3 rounded-xl bg-leather border border-crimson/40 text-crimson hover:bg-crimson/15 font-bold text-xs flex items-center justify-center gap-2 transition">
+                  <i class="fa-solid fa-right-from-bracket"></i>
+                  <span>Chiqish</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inner Profile Navigation Tabs -->
+          <div class="flex flex-wrap gap-2" id="profileTabsBar">
+            <button type="button" onclick="switchProfileTab('info')" data-ptab="info" class="comb-tab active px-5 py-3 rounded-xl text-xs font-bold text-parchment">
+              <i class="fa-solid fa-user-pen text-accent mr-1.5"></i>Shaxsiy ma’lumotlar
+            </button>
+            <button type="button" onclick="switchProfileTab('favorites')" data-ptab="favorites" class="comb-tab px-5 py-3 rounded-xl text-xs font-bold text-stone-300">
+              <i class="fa-solid fa-heart text-crimson mr-1.5"></i>Sevimli turmaklar (<span id="profileTabFavCount">0</span>)
+            </button>
+            <button type="button" onclick="switchProfileTab('settings')" data-ptab="settings" class="comb-tab px-5 py-3 rounded-xl text-xs font-bold text-stone-300">
+              <i class="fa-solid fa-sliders text-accent mr-1.5"></i>Sozlamalar &amp; Dizayn
+            </button>
+          </div>
+
+          <!-- Profile Sub-Tab 1: Personal Info -->
+          <div id="profilePanel-info" class="club-card rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex items-center justify-between border-b border-accent-dim pb-4">
+              <div>
+                <h2 class="font-serif text-xl font-bold text-parchment">Shaxsiy Ma’lumotlar</h2>
+                <p class="text-xs text-stone-400 mt-0.5">Bron paytida ma’lumotlaringiz avtomatik to‘ldiriladi.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[11px] font-bold">
+                <i class="fa-solid fa-badge-check mr-1"></i>Raqam tasdiqlangan
+              </span>
+            </div>
+
+            <div class="grid sm:grid-cols-2 gap-5">
+              <div>
+                <label class="block text-xs font-medium text-stone-400 mb-1.5">Ism va familiya *</label>
+                <input type="text" id="profInputName" class="w-full px-4 py-3.5 rounded-xl bg-leather border border-accent-dim focus:border-accent text-parchment text-sm outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-stone-400 mb-1.5">Tasdiqlangan telefon raqami</label>
+                <input type="tel" id="profInputPhone" maxlength="17" oninput="formatUzbekPhone(this)" class="w-full px-4 py-3.5 rounded-xl bg-leather border border-accent-dim focus:border-accent text-parchment font-mono text-sm outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-stone-400 mb-1.5">Tug‘ilgan sana</label>
+                <input type="date" id="profInputBirthdate" class="w-full px-4 py-3.5 rounded-xl bg-leather border border-accent-dim focus:border-accent text-parchment text-sm outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-stone-400 mb-1.5">Doimiy usta-barber</label>
+                <select id="profInputBarber" class="w-full px-4 py-3.5 rounded-xl bg-leather border border-accent-dim focus:border-accent text-parchment text-sm outline-none">
+                  <!-- Populated via JS -->
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-stone-400 mb-1.5">Yuz shakli</label>
+                <select id="profInputFace" class="w-full px-4 py-3.5 rounded-xl bg-leather border border-accent-dim focus:border-accent text-parchment text-sm outline-none">
+                  <option value="Oval">Oval</option>
+                  <option value="Kvadrat">Kvadrat</option>
+                  <option value="Dumaloq">Dumaloq</option>
+                  <option value="Cho‘zinchoq">Cho‘zinchoq</option>
+                  <option value="Yuraksimon">Yuraksimon</option>
+                  <option value="Uchburchak">Uchburchak</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-medium text-stone-400 mb-1.5">Soch turi</label>
+                <select id="profInputHairType" class="w-full px-4 py-3.5 rounded-xl bg-leather border border-accent-dim focus:border-accent text-parchment text-sm outline-none">
+                  <option value="Tekis va qalin">Tekis va qalin</option>
+                  <option value="To‘lqinli">To‘lqinli</option>
+                  <option value="Jingalak">Jingalak</option>
+                  <option value="Mayin va siyrak">Mayin va siyrak</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-2">
+              <button type="button" onclick="saveProfileInfo()" class="scissor-btn px-7 py-3.5 rounded-xl font-bold text-sm flex items-center gap-2">
+                <i class="fa-solid fa-floppy-disk"></i>
+                <span>O‘zgarishlarni saqlash</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Profile Sub-Tab 2: Favorites -->
+          <div id="profilePanel-favorites" class="hidden space-y-5">
+            <div id="profileFavoritesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+
+          <!-- Profile Sub-Tab 3: Settings -->
+          <div id="profilePanel-settings" class="hidden grid lg:grid-cols-12 gap-6 items-start">
+            <!-- Left 7 Cols: Theme & Preferences -->
+            <div class="lg:col-span-7 space-y-6">
+              <!-- Theme Selector -->
+              <div class="club-card rounded-3xl p-6 space-y-4">
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-parchment">Klub Dizayn Temasi</h3>
+                  <p class="text-xs text-stone-400 mt-0.5">Saytning asosiy aksent rangini o‘zingizga moslab o‘zgartiring.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-3 gap-3">
+                  <button type="button" onclick="setClubTheme('brass')" id="themeBtn-brass" class="p-4 rounded-2xl border border-accent bg-leather text-left transition">
+                    <span class="w-7 h-7 rounded-full bg-[#D4A359] block mb-2.5 ring-2 ring-white/20"></span>
+                    <span class="text-xs font-bold text-parchment block">Oltin Jez</span>
+                    <span class="text-[10px] text-stone-400">Classic Brass</span>
+                  </button>
+
+                  <button type="button" onclick="setClubTheme('crimson')" id="themeBtn-crimson" class="p-4 rounded-2xl border border-stone-800 bg-leather text-left transition">
+                    <span class="w-7 h-7 rounded-full bg-[#D9534F] block mb-2.5 ring-2 ring-white/20"></span>
+                    <span class="text-xs font-bold text-parchment block">Yoqut Qizil</span>
+                    <span class="text-[10px] text-stone-400">Crimson Velvet</span>
+                  </button>
+
+                  <button type="button" onclick="setClubTheme('emerald')" id="themeBtn-emerald" class="p-4 rounded-2xl border border-stone-800 bg-leather text-left transition">
+                    <span class="w-7 h-7 rounded-full bg-[#38B27A] block mb-2.5 ring-2 ring-white/20"></span>
+                    <span class="text-xs font-bold text-parchment block">Zumrad Klub</span>
+                    <span class="text-[10px] text-stone-400">Emerald Reserve</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Notifications & Booking Preferences -->
+              <div class="club-card rounded-3xl p-6 space-y-4">
+                <h3 class="font-serif text-lg font-bold text-parchment">Bildirishnomalar va Qulaylik Sozlamalari</h3>
+
+                <div class="space-y-3.5 divide-y divide-white/5">
+                  <div class="flex items-center justify-between gap-4 pt-1">
+                    <div>
+                      <span class="text-sm font-semibold text-parchment block">SMS eslatma (2 soat oldin)</span>
+                      <span class="text-xs text-stone-400">Tashrif vaqtingiz yaqinlashganda telefonga SMS yuboriladi</span>
+                    </div>
+                    <label class="luxury-switch shrink-0">
+                      <input type="checkbox" id="setSmsRemind" onchange="saveProfileSettings()" checked />
+                      <span class="luxury-slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-4 pt-3.5">
+                    <div>
+                      <span class="text-sm font-semibold text-parchment block">Telegram bot xabarnomasi</span>
+                      <span class="text-xs text-stone-400">Elektron QR chipta va keshbek hisoboti Telegramda keladi</span>
+                    </div>
+                    <label class="luxury-switch shrink-0">
+                      <input type="checkbox" id="setTgNotify" onchange="saveProfileSettings()" checked />
+                      <span class="luxury-slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-4 pt-3.5">
+                    <div>
+                      <span class="text-sm font-semibold text-parchment block">Bron shaklini avtomatik to‘ldirish</span>
+                      <span class="text-xs text-stone-400">Ism, telefon va doimiy ustangizni avtomatik belgilash</span>
+                    </div>
+                    <label class="luxury-switch shrink-0">
+                      <input type="checkbox" id="setAutoFill" onchange="saveProfileSettings()" checked />
+                      <span class="luxury-slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="flex items-center justify-between gap-4 pt-3.5">
+                    <div>
+                      <span class="text-sm font-semibold text-parchment block">Chegirmalar va VIP takliflar</span>
+                      <span class="text-xs text-stone-400">Tug‘ilgan kun va bayram aksiyalaridan xabardor bo‘lish</span>
+                    </div>
+                    <label class="luxury-switch shrink-0">
+                      <input type="checkbox" id="setPromoAlerts" onchange="saveProfileSettings()" />
+                      <span class="luxury-slider"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Saved Card & Account Security -->
+            <div class="lg:col-span-5 space-y-6">
+              <div class="club-card rounded-3xl p-6 space-y-4">
+                <div>
+                  <h3 class="font-serif text-lg font-bold text-parchment">Saqlangan To‘lov Kartasi</h3>
+                  <p class="text-xs text-stone-400 mt-0.5">1 klikda bron qilish uchun Uzcard / Humo / Visa kartangizni saqlang.</p>
+                </div>
+
+                <div id="savedCardStatusBox" class="p-4 rounded-2xl bg-leather border border-accent-dim text-xs text-stone-300">
+                  Hozircha saqlangan karta yo‘q.
+                </div>
+
+                <div class="space-y-3">
+                  <input type="text" id="profCardNumber" maxlength="19" placeholder="8600 0000 0000 0000" oninput="formatPlainCardInput(this)" class="w-full px-4 py-3 rounded-xl bg-leather border border-accent-dim focus:border-accent text-parchment font-mono text-xs outline-none" />
+                  <div class="flex gap-2.5">
+                    <input type="text" id="profCardExpiry" maxlength="5" placeholder="09/28" oninput="formatPlainExpiryInput(this)" class="w-28 px-3.5 py-3 rounded-xl bg-leather border border-accent-dim focus:border-accent text-parchment font-mono text-xs outline-none" />
+                    <button type="button" onclick="saveProfileCard()" class="flex-1 scissor-btn py-3 px-4 rounded-xl font-bold text-xs">
+                      Kartani saqlash
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="club-card rounded-3xl p-6 space-y-4 border-crimson/30">
+                <h3 class="font-serif text-lg font-bold text-parchment">Xavfsizlik va Akaunt</h3>
+                <p class="text-xs text-stone-400 leading-relaxed">
+                  Boshqa telefon raqami bilan kirish uchun joriy sessiyadan chiqishingiz yoki akauntingizni butunlay o‘chirishingiz mumkin.
+                </p>
+                <div class="flex flex-col gap-2.5">
+                  <button type="button" onclick="logoutAccount()" class="w-full py-3 px-4 rounded-xl bg-leather border border-accent-dim hover:border-accent text-parchment text-xs font-bold transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-right-from-bracket text-accent"></i>
+                    <span>Akauntdan chiqish</span>
+                  </button>
+                  <button type="button" onclick="deleteCurrentAccount()" class="w-full py-3 px-4 rounded-xl bg-crimson/15 hover:bg-crimson/25 border border-crimson/40 text-crimson text-xs font-bold transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-trash-can"></i>
+                    <span>Akauntni va ma’lumotlarni o‘chirish</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-mahogany border-t border-accent-dim py-10 mt-14 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="barber-pole scale-75"></div>
+        <div>
+          <span class="font-display text-lg font-bold text-parchment">QAYCHI <span class="text-crimson">&amp;</span> USTARA</span>
+          <p class="text-xs text-stone-400">Toshkent sh., Taras Shevchenko ko‘chasi 24 • <a href="tel:+998908598283" class="hover:text-accent">+998 90 859 82 83</a></p>
+        </div>
+      </div>
+      <div class="flex flex-wrap justify-center gap-4 text-xs text-stone-400">
+        <span class="text-accent font-semibold">Bog‘lanish:</span>
+        <a href="https://t.me/998908598283" target="_blank" rel="noopener noreferrer" class="hover:text-accent"><i class="fa-brands fa-telegram mr-1"></i>Telegram</a>
+        <a href="https://instagram.com/fahr1ddinov_" target="_blank" rel="noopener noreferrer" class="hover:text-accent"><i class="fa-brands fa-instagram mr-1"></i>Instagram: @fahr1ddinov_</a>
+        <button type="button" onclick="navigateTo('home')" class="hover:text-accent">Bosh sahifa</button>
+        <button type="button" onclick="navigateTo('hairstyles')" class="hover:text-accent">Soch turmaklari</button>
+        <button type="button" onclick="navigateTo('services')" class="hover:text-accent">Xizmatlar &amp; SPA</button>
+        <button type="button" onclick="navigateTo('barbers')" class="hover:text-accent">Usta barberlar</button>
+        <button type="button" onclick="navigateTo('booking')" class="hover:text-accent">Onlayn bron</button>
+        <button type="button" onclick="navigateTo('profile')" class="hover:text-accent">Profil</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: 3-ANGLE FULL INSPECTION MODAL ==================== -->
+  <div id="hairstyleModal" onclick="if(event.target===this) closeHairstyleModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="bg-mahogany border-2 border-accent-dim rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl">
+      <div class="flex items-center justify-between p-5 sm:p-6 border-b border-accent-dim sticky top-0 bg-mahogany/95 backdrop-blur z-10">
+        <div>
+          <span id="modalHairCategory" class="text-[11px] font-bold uppercase tracking-widest text-accent">Fade &amp; Taper</span>
+          <h3 id="modalHairTitle" class="font-serif text-2xl font-bold text-parchment">Mid Skin Fade + Quiff</h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="modalFavBtn" onclick="toggleFavoriteFromModal()" class="w-10 h-10 rounded-xl bg-leather border border-accent-dim text-stone-300 hover:text-crimson flex items-center justify-center transition" title="Sevimlilarga qo‘shish">
+            <i class="fa-regular fa-heart text-base"></i>
+          </button>
+          <button type="button" onclick="closeHairstyleModal()" class="w-10 h-10 rounded-xl bg-leather border border-accent-dim text-stone-300 hover:text-accent flex items-center justify-center transition">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-5 sm:p-7 grid md:grid-cols-12 gap-6 items-center">
+        <div class="md:col-span-7 space-y-4">
+          <div id="modalPhotoBox" class="relative rounded-2xl overflow-hidden border border-accent-dim aspect-[4/4] bg-leather">
+            <!-- Dynamic Angle Photo -->
+          </div>
+
+          <!-- 3-Angle Selector -->
+          <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-leather border border-accent-dim">
+            <button type="button" onclick="setModalAngle('front')" id="modalTab-front" class="py-2.5 px-3 rounded-xl text-xs font-bold transition bg-accent text-leather">
+              Oldi ko‘rinish
+            </button>
+            <button type="button" onclick="setModalAngle('side')" id="modalTab-side" class="py-2.5 px-3 rounded-xl text-xs font-bold transition text-stone-400 hover:text-parchment">
+              Yon tomon (Fade)
+            </button>
+            <button type="button" onclick="setModalAngle('back')" id="modalTab-back" class="py-2.5 px-3 rounded-xl text-xs font-bold transition text-stone-400 hover:text-parchment">
+              Orqa tomon (Ensa)
+            </button>
+          </div>
+        </div>
+
+        <div class="md:col-span-5 space-y-5">
+          <p id="modalHairDesc" class="text-sm text-stone-300 leading-relaxed"></p>
+
+          <div class="p-4 rounded-2xl bg-leather border border-accent-dim space-y-2.5 text-xs">
+            <div class="flex justify-between gap-3">
+              <span class="text-stone-400">Ustki uzunlik:</span>
+              <span id="modalSpecTop" class="text-parchment font-semibold text-right"></span>
+            </div>
+            <div class="flex justify-between gap-3">
+              <span class="text-stone-400">Yon tomon (Fade):</span>
+              <span id="modalSpecSide" class="text-parchment font-semibold text-right"></span>
+            </div>
+            <div class="flex justify-between gap-3">
+              <span class="text-stone-400">Orqa ensa shakli:</span>
+              <span id="modalSpecBack" class="text-parchment font-semibold text-right"></span>
+            </div>
+            <div class="flex justify-between gap-3">
+              <span class="text-stone-400">Mos yuz shakli:</span>
+              <span id="modalSpecFace" class="text-accent font-semibold text-right"></span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-2">
+            <div>
+              <span class="text-xs text-stone-400 block">Xizmat narxi</span>
+              <span id="modalHairPrice" class="font-display text-2xl font-extrabold text-accent">100 000 so‘m</span>
+            </div>
+            <span id="modalHairDuration" class="px-3 py-1.5 rounded-xl bg-leather border border-accent-dim text-stone-300 text-xs font-semibold"></span>
+          </div>
+
+          <button type="button" id="modalChooseHairBtn" class="w-full scissor-btn py-3.5 px-5 rounded-2xl font-bold text-sm flex items-center justify-center gap-2">
+            <i class="fa-solid fa-scissors"></i>
+            <span>Shu turmakni tanlab bron sahifasiga o‘tish</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: SMS VERIFICATION MODAL ==================== -->
+  <div id="smsModal" onclick="if(event.target===this) closeSmsModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="bg-mahogany border-2 border-accent-dim rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl text-center space-y-5">
+      <div class="w-14 h-14 rounded-2xl bg-accent-soft border border-accent-dim text-accent flex items-center justify-center mx-auto text-2xl">
+        <i class="fa-solid fa-mobile-screen-button"></i>
+      </div>
+      <div>
+        <h3 class="font-display text-xl font-bold text-parchment">SMS-Kodni Tasdiqlang</h3>
+        <p class="text-xs text-stone-400 mt-1.5">
+          Karta raqamingizga biriktirilgan telefonga kod yuborildi. <br />
+          <span class="text-accent font-semibold">(Demo kod: 1234)</span>
+        </p>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-leather border border-accent-dim flex items-center justify-between text-xs">
+        <span class="text-stone-400">To‘lov summasi:</span>
+        <span id="smsAmountDisplay" class="text-base font-extrabold text-accent">100 000 so‘m</span>
+      </div>
+
+      <input type="text" id="smsCodeInput" maxlength="6" placeholder="1234" class="w-full py-3.5 px-4 rounded-xl bg-leather border border-accent-dim focus:border-accent text-center font-mono text-2xl tracking-[0.4em] text-parchment outline-none" />
+
+      <div class="flex gap-3">
+        <button type="button" onclick="closeSmsModal()" class="flex-1 py-3.5 rounded-xl bg-leather border border-stone-800 text-stone-300 font-semibold text-sm">
+          Bekor qilish
+        </button>
+        <button type="button" onclick="confirmSmsPayment()" class="flex-1 scissor-btn py-3.5 rounded-xl font-bold text-sm">
+          Tasdiqlash
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: WAX SEAL RECEIPT MODAL ==================== -->
+  <div id="receiptModal" onclick="if(event.target===this) closeReceiptModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="bg-mahogany border-2 border-accent-dim rounded-3xl max-w-md w-full overflow-hidden shadow-2xl">
+      <div class="bg-gradient-to-r from-brass-dark via-brass to-brass-light p-5 text-leather text-center relative">
+        <div class="wax-seal w-14 h-14 rounded-full text-parchment flex items-center justify-center mx-auto mb-2">
+          <i class="fa-solid fa-scissors text-xl"></i>
+        </div>
+        <h3 class="font-display text-lg font-extrabold">Bron Tasdiqlandi!</h3>
+        <p class="text-xs font-semibold opacity-90">QAYCHI &amp; USTARA — Rasmiy Klub Chiptasi</p>
+      </div>
+
+      <div class="p-6 space-y-4">
+        <div class="flex items-center justify-between text-xs pb-3 border-b border-dashed border-accent-dim">
+          <span class="text-stone-400">Chipta raqami:</span>
+          <span id="receiptId" class="font-mono font-bold text-accent text-sm">#QU-50291</span>
+        </div>
+
+        <div class="space-y-2.5 text-xs sm:text-sm">
+          <div class="flex justify-between gap-4">
+            <span class="text-stone-400">Mijoz:</span>
+            <span id="receiptClient" class="text-parchment font-semibold text-right"></span>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="text-stone-400">Turmak / Xizmat:</span>
+            <span id="receiptService" class="text-parchment font-semibold text-right"></span>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="text-stone-400">Usta-barber:</span>
+            <span id="receiptBarber" class="text-parchment font-semibold text-right"></span>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="text-stone-400">Sana va vaqt:</span>
+            <span id="receiptDateTime" class="text-accent font-bold text-right"></span>
+          </div>
+          <div class="flex justify-between gap-4">
+            <span class="text-stone-400">To‘langan summa:</span>
+            <span id="receiptPaid" class="text-emerald-400 font-bold text-right"></span>
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-dashed border-accent-dim flex items-center gap-3.5 bg-leather p-3.5 rounded-2xl">
+          <div id="receiptQrContainer" class="w-16 h-16 bg-parchment p-1.5 rounded-xl shrink-0"></div>
+          <p class="text-[11px] text-stone-400 leading-relaxed">
+            Chipta <strong class="text-parchment">“Mening bronlarim”</strong> sahifasiga saqlandi. Salonga kelganingizda QR-kodni ko‘rsating.
+          </p>
+        </div>
+
+        <div class="flex gap-2.5">
+          <button type="button" onclick="window.print()" class="px-4 py-3.5 rounded-xl bg-leather border border-accent-dim text-parchment font-bold text-xs flex items-center gap-1.5 hover:border-accent transition">
+            <i class="fa-solid fa-print"></i> Chop etish
+          </button>
+          <button type="button" onclick="closeReceiptModal(); navigateTo('my-bookings');" class="flex-1 scissor-btn py-3.5 rounded-xl font-bold text-xs sm:text-sm">
+            Mening bronlarimni ko‘rish
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- Scripts -->
+  <script src="./js/data.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
